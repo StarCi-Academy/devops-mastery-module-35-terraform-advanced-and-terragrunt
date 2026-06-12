@@ -1,0 +1,14 @@
+# Terragrunt-generated files (re-created on every apply) — never commit.
+backend.tf
+provider.tf
+.terragrunt-cache/
+
+# Terraform working files + local state (offline backend writes here).
+.terraform/
+.terraform.lock.hcl
+state/
+*.tfstate
+*.tfstate.backup
+
+# Artefacts written by the local provider during the lab.
+deployment-*.json

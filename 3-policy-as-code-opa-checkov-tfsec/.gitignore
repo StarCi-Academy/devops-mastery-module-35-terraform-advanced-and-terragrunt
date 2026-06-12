@@ -1,0 +1,17 @@
+# Terraform
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+tfplan.binary
+plan.json
+out/
+
+# Terragrunt
+.terragrunt-cache/
+backend.tf
+
+# Reports
+*.xml
+*.sarif
+results_*.json

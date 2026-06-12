@@ -1,0 +1,9 @@
+# import-block.tf.example — declarative import (Terraform 1.5+).
+# We import a `terraform_data` resource to stand in for an object that was
+# created OUTSIDE Terraform (the offline analogue of a ClickOps S3 bucket).
+import {
+  to = terraform_data.adopted
+  id = "legacy-object-001"
+}
+
+resource "terraform_data" "adopted" {}

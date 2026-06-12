@@ -1,0 +1,37 @@
+# .pipeline/.github/workflows/drift-detect.yaml — scheduled drift detection.
+# Runs terraform plan on a cron and ALERTS on drift. It never applies: drift may
+# be an intentional emergency hotfix, so a human must review before remediating.
+name: Drift Detection
+
+on:
+  schedule:
+    - cron: "0 6 * * *" # 06:00 UTC every day
+  workflow_dispatch: {} # allow manual trigger for testing
+
+permissions:
+  contents: read # least privilege
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.10.5"
+
+      - name: Plan and detect drift
+        id: plan
+        run: |
+          terraform init -input=false
+          set +e
+          terraform plan -detailed-exitcode -no-color -input=false
+          echo "exitcode=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Fail (and alert) on drift
+        if: steps.plan.outputs.exitcode == '2'
+        run: |
+          echo "::error::DRIFT DETECTED — state no longer matches reality."
+          echo "Wire this step to Slack/PagerDuty. Do NOT auto-apply."
+          exit 1

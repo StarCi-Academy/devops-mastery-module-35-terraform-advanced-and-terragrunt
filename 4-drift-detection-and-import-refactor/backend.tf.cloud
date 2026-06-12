@@ -1,0 +1,13 @@
+# backend.tf.cloud — OPTIONAL cloud tier (require-creds). Rename to backend.tf to
+# activate. This moves state to S3 with NATIVE locking (use_lockfile, Terraform
+# 1.10+). DynamoDB-based locking is deprecated. Needs AWS credentials and a
+# pre-existing bucket, so it is NOT part of the offline lab.
+terraform {
+  backend "s3" {
+    bucket       = "starciacademy-tfstate-module35"
+    key          = "devops/module-35/4-drift-detection-and-import-refactor.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
+  }
+}

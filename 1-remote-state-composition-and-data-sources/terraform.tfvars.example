@@ -1,0 +1,11 @@
+# terraform.tfvars.example — copy per layer as terraform.tfvars (optional).
+# All values have sane defaults; this file documents what you can override.
+
+# network/ layer
+environment  = "dev"   # dev | staging | prod
+subnet_count = 3       # 1..6 private subnets exposed to the app layer
+cidr_prefix  = "10.0"  # first two octets of the simulated VPC CIDR
+
+# app/ layer
+instance_size      = "small"                     # small | medium | large
+network_state_path = "../network/network.tfstate" # remote_state source path

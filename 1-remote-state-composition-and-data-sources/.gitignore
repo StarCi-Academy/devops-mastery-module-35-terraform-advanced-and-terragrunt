@@ -1,0 +1,11 @@
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.binary
+*.manifest.json
+tfplan.json
+netplan.json
+backend.generated.tf
+providers.generated.tf
+terraform.tfvars

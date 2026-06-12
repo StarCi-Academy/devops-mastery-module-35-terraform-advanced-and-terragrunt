@@ -1,0 +1,7 @@
+# moved-block.tf.example — safe refactor without destroy (Terraform 1.1+).
+# The moved {} block tells Terraform "same object, new address", so `plan` shows
+# 0 to destroy and the stored pet name is preserved.
+moved {
+  from = random_pet.server
+  to   = random_pet.app
+}
